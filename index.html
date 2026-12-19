@@ -299,6 +299,9 @@
   footer a:hover{text-decoration:underline}
 
   @media (max-width:900px){
+    /* o hero junta .wrap + .hero e o padding vertical zerava o respiro
+       lateral: devolve o mesmo respiro das outras seções */
+    .hero{padding-inline:22px}
     .hero-grid,.about-grid,.contact,.next{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr 1fr}
     .project.featured{flex-direction:column}
@@ -307,9 +310,17 @@
   }
   @media (max-width:640px){
     .projects,.skills{grid-template-columns:1fr}
-    .hero{padding:44px 0 36px}
+    /* respiro lateral seguro no celular: nenhuma letra encosta na borda,
+       respeitando também a área segura de telas curvas/entalhe */
+    .wrap{padding-left:max(24px,env(safe-area-inset-left,0px));
+      padding-right:max(24px,env(safe-area-inset-right,0px))}
+    .hero{padding-block:44px 36px}
+    /* animação de entrada mais curta, para não empurrar o texto para fora */
+    .reveal.from-left{transform:translateX(-12px) rotate(-.8deg)}
+    .reveal.from-right{transform:translateX(12px) rotate(.8deg)}
     section{padding:46px 0}
-    header{top:8px;padding-inline:10px}
+    header{top:8px;padding-left:max(14px,env(safe-area-inset-left,0px));
+      padding-right:max(14px,env(safe-area-inset-right,0px))}
     .nav{border-radius:26px;padding:10px 14px}
     .nav nav{margin-left:0;gap:1px;flex-wrap:nowrap}
     .nav nav a{padding:9px 8px;font-size:14px;white-space:nowrap}
